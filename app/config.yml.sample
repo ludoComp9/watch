@@ -1,0 +1,37 @@
+# ---------------- Global Settings ----------------
+poll_interval: 600              # seconds
+max_caption_length: 900         # Telegram/Discord message limit
+chromedriver_path: "/usr/bin/chromedriver"
+page_render_wait: 2.0           # seconds to wait for page render
+
+# ---------------- Targets ----------------
+targets:
+  - example_site:
+      enabled: false
+      target_listing_url: "https://example.com/news"
+      listing_link_selector: "a.news-link"
+      article_title_selector: "h2.title"
+      article_content_selector: "div.article-body"
+      seen_file: "targets/example_site-seen.json"
+
+# ---------------- Notifications ----------------
+notification:
+  telegram:
+    enabled: true
+    token: "token"
+    chat_id: chat_id
+
+  discord:
+    enabled: false
+    webhook_url: "https://discord.com/api/webhooks/..."
+
+  email:
+    enabled: false
+    from: "monitor@example.com"
+    to: "recipient@example.com"
+    subject: "New Article Alert"
+    smtp_server: "smtp.example.com"
+    smtp_port: 587
+    use_tls: true
+    username: "smtp_user"
+    password: "smtp_password"

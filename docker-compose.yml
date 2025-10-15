@@ -1,0 +1,11 @@
+services:
+  monitors:
+    build: .
+    container_name: monitors
+    volumes:
+      - ./app:/app
+    environment:
+      - POLL_INTERVAL=120
+    #command: sleep infinity
+    #tty: true
+    restart: unless-stopped
